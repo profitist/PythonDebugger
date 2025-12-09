@@ -6,15 +6,12 @@ import queue
 import pathlib
 import pytest
 
-# Add project root to sys.path (tests/ is inside project root)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 
 @pytest.fixture
 def make_script(tmp_path):
-    """Factory to create a temporary Python script and
-    return its path as str."""
     def _make(content: str, name: str = "target.py") -> str:
         p = tmp_path / name
         p.write_text(content, encoding="utf-8")
@@ -24,8 +21,6 @@ def make_script(tmp_path):
 
 @pytest.fixture
 def wait_for_event():
-    """Return a function that waits for a matching event
-    from the debugger queue."""
     def _wait(debugger, predicate, timeout: float = 3.0):
         deadline = time.time() + timeout
         last = None
@@ -43,8 +38,6 @@ def wait_for_event():
 
 @pytest.fixture
 def app_instance():
-    """Create a DebuggerApp instance for GUI tests or
-     skip if Tk not available."""
     try:
         from app import DebuggerApp
         app = DebuggerApp()
